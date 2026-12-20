@@ -37,10 +37,28 @@
   var navAs = Array.prototype.slice.call(document.querySelectorAll('.nav-links a[href^="#"]'));
   var secs = navAs.map(function (a) { return document.querySelector(a.getAttribute('href')); });
   var onScroll = function () {
-    var y = window.scrollY + 120, idx = 0;
-    secs.forEach(function (s, i) { if (s && s.offsetTop <= y) idx = i; });
-    navAs.forEach(function (a, i) { a.classList.toggle('active', i === idx); });
+    var y = window.scrollY + 120, best = null, top = -1;
+    secs.forEach(function (s) { if (s && s.offsetTop <= y && s.offsetTop > top) { top = s.offsetTop; best = s; } });
+    var cur = document.querySelector('.tab.active[data-filter]');
+    var curTab = cur ? cur.getAttribute('data-filter') : '';
+    var pick = -1;
+    navAs.forEach(function (a, i) {
+      if (secs[i] !== best) return;
+      var t = a.getAttribute('data-tab');
+      if (pick < 0 || (t && t === curTab)) pick = i;
+    });
+    navAs.forEach(function (a, i) { a.classList.toggle('active', i === pick); });
   };
+  // Menu items that open a package category
+  navAs.forEach(function (a) {
+    var t = a.getAttribute('data-tab');
+    if (!t) return;
+    a.addEventListener('click', function () {
+      var tab = document.querySelector('.tab[data-filter="' + t + '"]');
+      if (tab) tab.click();
+      setTimeout(onScroll, 50);
+    });
+  });
   window.addEventListener('scroll', onScroll, { passive: true });
   onScroll();
 

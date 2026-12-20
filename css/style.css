@@ -477,3 +477,6 @@ details.faq p{padding:0 18px 16px;color:var(--muted);font-size:.93rem}
   body{padding-bottom:64px}
   .side-book{display:block;top:42%;padding:12px 7px;font-size:.72rem;letter-spacing:.1em}
 }
+@media (min-width:981px){.nav-links a{white-space:nowrap}}
+@media (min-width:981px) and (max-width:1100px){.nav-links{gap:0}.nav-links a{padding:8px 7px;font-size:.84rem}}
+@media (min-width:981px) and (max-width:1010px){.burger{display:block}.nav-links{position:absolute;top:74px;left:0;right:0;flex-direction:column;background:#fff;padding:12px 4%;border-bottom:1px solid var(--line);box-shadow:var(--shadow);display:none}.nav-links.open{display:flex}.nav-links a{font-size:.95rem;padding:9px 15px}}
