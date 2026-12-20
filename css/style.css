@@ -430,7 +430,7 @@ details.faq p{padding:0 18px 16px;color:var(--muted);font-size:.93rem}
   .about-media .since b{font-size:1.4rem}.about-media .since small{font-size:.5rem;letter-spacing:.02em}
   .about .container>.reveal:not(.about-media){display:flex;flex-direction:column}
   .about-stats{order:5;display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin:18px 0;border:1px solid var(--line);border-radius:14px;background:#f4f8fc;overflow:hidden}
-  .about-stats>div{background:none;border-radius:0;padding:12px 8px;text-align:left;box-shadow:none}
+  .about-stats>div{background:none;border-radius:0;padding:12px 8px;text-align:center;box-shadow:none}
   .about-stats>div+div{border-left:1px solid var(--line)}
   .about-stats b{color:var(--navy);font-size:1.2rem}
   .about-stats small{color:var(--muted);font-size:.66rem;line-height:1.25;display:block}

@@ -28,6 +28,11 @@
       var open = links.classList.toggle('open');
       burger.setAttribute('aria-expanded', open);
     });
+    document.addEventListener('click', function (e) {
+      if (!links.classList.contains('open')) return;
+      if (links.contains(e.target) || burger.contains(e.target)) return;
+      links.classList.remove('open'); burger.setAttribute('aria-expanded', 'false');
+    });
     links.querySelectorAll('a').forEach(function (a) {
       a.addEventListener('click', function () { links.classList.remove('open'); burger.setAttribute('aria-expanded', 'false'); });
     });
