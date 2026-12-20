@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://soulscubaadventure.com/sitemap.xml
