@@ -4,12 +4,12 @@
   var waLink = function (msg) { return 'https://wa.me/' + WA + '?text=' + encodeURIComponent(msg); };
 
   // Enquiry ID: one short code per visitor session, added to every WhatsApp message
-  // so each website lead can be matched in WhatsApp (e.g. SSA-K7QD).
+  // so each website lead can be matched in WhatsApp (e.g. GG-K7QD).
   var EID = (function () {
-    try { var saved = sessionStorage.getItem('ssa_eid'); if (saved) return saved; } catch (e) {}
-    var abc = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789', id = 'SSA-';
+    try { var saved = sessionStorage.getItem('gg_eid'); if (saved) return saved; } catch (e) {}
+    var abc = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789', id = 'GG-';
     for (var i = 0; i < 4; i++) id += abc[Math.floor(Math.random() * abc.length)];
-    try { sessionStorage.setItem('ssa_eid', id); } catch (e) {}
+    try { sessionStorage.setItem('gg_eid', id); } catch (e) {}
     return id;
   })();
   var GENERIC = { 'your packages': 1, 'scuba diving packages': 1 };
