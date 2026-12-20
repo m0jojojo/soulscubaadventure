@@ -1,0 +1,160 @@
+// Soul Scuba Adventure — site behaviour
+(function () {
+  var WA = '917975428157';
+  var waLink = function (msg) { return 'https://wa.me/' + WA + '?text=' + encodeURIComponent(msg); };
+
+  // Enquiry ID: one short code per visitor session, added to every WhatsApp message
+  // so each website lead can be matched in WhatsApp (e.g. SSA-K7QD).
+  var EID = (function () {
+    try { var saved = sessionStorage.getItem('ssa_eid'); if (saved) return saved; } catch (e) {}
+    var abc = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789', id = 'SSA-';
+    for (var i = 0; i < 4; i++) id += abc[Math.floor(Math.random() * abc.length)];
+    try { sessionStorage.setItem('ssa_eid', id); } catch (e) {}
+    return id;
+  })();
+  var GENERIC = { 'your packages': 1, 'scuba diving packages': 1 };
+  var bookMsg = function (name, extra) {
+    var first = (!name || GENERIC[name])
+      ? "Hi Soul Scuba Adventure! I'd like to book scuba diving / water sports in Goa."
+      : "Hi Soul Scuba Adventure! I'd like to book: " + name + '.';
+    return first + '\n' + (extra || 'Date:\nNo. of people:') + '\n\nEnquiry ID: ' + EID;
+  };
+
+  // Mobile menu
+  var burger = document.querySelector('.burger');
+  var links = document.querySelector('.nav-links');
+  if (burger) {
+    burger.addEventListener('click', function () {
+      var open = links.classList.toggle('open');
+      burger.setAttribute('aria-expanded', open);
+    });
+    links.querySelectorAll('a').forEach(function (a) {
+      a.addEventListener('click', function () { links.classList.remove('open'); burger.setAttribute('aria-expanded', 'false'); });
+    });
+  }
+
+  // Active nav link on scroll
+  var navAs = Array.prototype.slice.call(document.querySelectorAll('.nav-links a[href^="#"]'));
+  var secs = navAs.map(function (a) { return document.querySelector(a.getAttribute('href')); });
+  var onScroll = function () {
+    var y = window.scrollY + 120, idx = 0;
+    secs.forEach(function (s, i) { if (s && s.offsetTop <= y) idx = i; });
+    navAs.forEach(function (a, i) { a.classList.toggle('active', i === idx); });
+  };
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+
+  // Package "View full details"
+  document.querySelectorAll('.more').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var box = btn.previousElementSibling;
+      var open = box.classList.toggle('open');
+      btn.setAttribute('aria-expanded', open);
+      btn.firstChild.textContent = open ? 'Show less ' : 'View full details ';
+    });
+  });
+
+  // Booking / enquiry buttons -> WhatsApp with package name
+  document.querySelectorAll('[data-book]').forEach(function (el) {
+    el.setAttribute('href', waLink(bookMsg(el.getAttribute('data-book'))));
+    el.setAttribute('target', '_blank');
+    el.setAttribute('rel', 'noopener');
+  });
+  // Any other plain WhatsApp link gets the same booking message
+  document.querySelectorAll('a[href^="https://wa.me/"]:not([data-book])').forEach(function (el) {
+    el.setAttribute('href', waLink(bookMsg()));
+  });
+
+  // Lead forms -> WhatsApp message
+  document.querySelectorAll('form.js-lead').forEach(function (f) {
+    f.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var phone = f.querySelector('[name=phone]');
+      if (phone && !/^[6-9]\d{9}$/.test(phone.value.replace(/\D/g, ''))) {
+        phone.focus();
+        phone.setCustomValidity('Please enter a valid 10-digit mobile number');
+        phone.reportValidity();
+        return;
+      }
+      var v = function (n) { var el = f.querySelector('[name=' + n + ']'); return el && el.value ? el.value.trim() : ''; };
+      var date = v('date');
+      if (date && /^\d{4}-\d{2}-\d{2}$/.test(date)) { var d = date.split('-'); date = d[2] + '/' + d[1] + '/' + d[0]; }
+      var details = 'Date: ' + date + '\nNo. of people: ' + v('guests');
+      if (v('name')) details += '\nName: ' + v('name');
+      if (v('phone')) details += '\nMobile: ' + v('phone');
+      window.open(waLink(bookMsg(v('package'), details)), '_blank', 'noopener');
+      f.reset();
+    });
+    var p = f.querySelector('[name=phone]');
+    if (p) p.addEventListener('input', function () { p.setCustomValidity(''); });
+  });
+
+  // Lite YouTube: load iframe only on click
+  document.querySelectorAll('.vid[data-yt]').forEach(function (v) {
+    var play = function () {
+      if (v.querySelector('iframe')) return;
+      var f = document.createElement('iframe');
+      f.src = 'https://www.youtube-nocookie.com/embed/' + v.getAttribute('data-yt') + '?autoplay=1&rel=0';
+      f.allow = 'accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture';
+      f.allowFullscreen = true;
+      f.title = v.getAttribute('aria-label') || 'Video';
+      v.appendChild(f);
+    };
+    v.addEventListener('click', play);
+    v.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); play(); } });
+  });
+
+  // Gallery lightbox
+  var lb = document.querySelector('.lightbox');
+  if (lb) {
+    var lbImg = lb.querySelector('img');
+    document.querySelectorAll('.gal-grid a').forEach(function (a) {
+      a.addEventListener('click', function (e) {
+        e.preventDefault();
+        lbImg.src = a.getAttribute('href');
+        lbImg.alt = a.querySelector('img').alt;
+        lb.classList.add('show');
+      });
+    });
+    var close = function () { lb.classList.remove('show'); };
+    lb.addEventListener('click', function (e) { if (e.target !== lbImg) close(); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') close(); });
+  }
+
+  // Reviews carousel arrows
+  var track = document.querySelector('.rev-track');
+  document.querySelectorAll('.rev-nav').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var card = track.querySelector('.rev');
+      var step = card ? card.offsetWidth + 20 : 300;
+      track.scrollBy({ left: b.classList.contains('next') ? step : -step, behavior: 'smooth' });
+    });
+  });
+
+  // Reveal on scroll
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) { if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); } });
+    }, { threshold: 0.12 });
+    document.querySelectorAll('.reveal').forEach(function (el) { io.observe(el); });
+  } else {
+    document.querySelectorAll('.reveal').forEach(function (el) { el.classList.add('in'); });
+  }
+
+  // Year
+  var y = document.getElementById('year');
+  if (y) y.textContent = new Date().getFullYear();
+})();
+
+// Package category tabs
+(function () {
+  var tabs = document.querySelectorAll('.tab[data-filter]');
+  var cards = document.querySelectorAll('#pkg-grid .pkg');
+  tabs.forEach(function (t) {
+    t.addEventListener('click', function () {
+      var f = t.getAttribute('data-filter');
+      tabs.forEach(function (x) { x.classList.toggle('active', x === t); x.setAttribute('aria-selected', x === t); });
+      cards.forEach(function (c) { c.classList.toggle('hide', f !== 'all' && c.getAttribute('data-cat') !== f); c.classList.add('in'); });
+    });
+  });
+})();
