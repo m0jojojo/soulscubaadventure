@@ -22,7 +22,7 @@
 
   // Mobile menu
   var burger = document.querySelector('.burger');
-  var links = document.querySelector('.nav-links');
+  var links = document.querySelector('.hdr nav');
   if (burger) {
     burger.addEventListener('click', function () {
       var open = links.classList.toggle('open');
@@ -164,6 +164,37 @@
     document.querySelectorAll('.reveal').forEach(function (el) { el.classList.add('in'); });
   }
 
+
+  // Header turns solid once the page scrolls
+  var hdr = document.querySelector('.hdr');
+  if (hdr) {
+    var hs = function () { hdr.classList.toggle('scrolled', window.scrollY > 40); };
+    window.addEventListener('scroll', hs, { passive: true }); hs();
+  }
+
+  // Hero video pause / play
+  var hv = document.querySelector('video.hv'), vp = document.querySelector('.vpause');
+  if (hv && vp) {
+    vp.addEventListener('click', function () {
+      var i = vp.querySelector('i');
+      if (hv.paused) { hv.play(); i.className = 'bi bi-pause-fill'; vp.setAttribute('aria-label', 'Pause background video'); }
+      else { hv.pause(); i.className = 'bi bi-play-fill'; vp.setAttribute('aria-label', 'Play background video'); }
+    });
+  }
+
+  // Day timeline: gold line fills and the current stop lights up as you scroll
+  var tl = document.querySelector('.tl');
+  if (tl) {
+    var fill = tl.querySelector('.tl-fill'), stops = tl.querySelectorAll('.stop');
+    var tick = function () {
+      var r = tl.getBoundingClientRect(), mid = window.innerHeight * 0.55;
+      var h = Math.max(0, Math.min(r.height - 16, mid - r.top));
+      fill.style.height = h + 'px';
+      stops.forEach(function (s) { var t = s.offsetTop; s.classList.toggle('act', h >= t && h < t + s.offsetHeight + 1 || (s === stops[stops.length - 1] && h >= t)); });
+    };
+    window.addEventListener('scroll', tick, { passive: true }); window.addEventListener('resize', tick); tick();
+  }
+
   // Year
   var y = document.getElementById('year');
   if (y) y.textContent = new Date().getFullYear();
@@ -172,7 +203,7 @@
 // Package category tabs
 (function () {
   var tabs = document.querySelectorAll('.tab[data-filter]');
-  var cards = document.querySelectorAll('#pkg-grid .pkg');
+  var cards = document.querySelectorAll('#pkg-grid .pk');
   tabs.forEach(function (t) {
     t.addEventListener('click', function () {
       var f = t.getAttribute('data-filter');
