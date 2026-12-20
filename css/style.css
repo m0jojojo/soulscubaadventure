@@ -481,3 +481,6 @@ details.faq p{padding:0 18px 16px;color:var(--muted);font-size:.93rem}
 @media (min-width:981px) and (max-width:1100px){.nav-links{gap:0}.nav-links a{padding:8px 7px;font-size:.84rem}}
 @media (min-width:981px) and (max-width:1010px){.burger{display:block}.nav-links{position:absolute;top:74px;left:0;right:0;flex-direction:column;background:#fff;padding:12px 4%;border-bottom:1px solid var(--line);box-shadow:var(--shadow);display:none}.nav-links.open{display:flex}.nav-links a{font-size:.95rem;padding:9px 15px}}
 .hero:has(+ .bg-surface) .hero-wave{color:#f4f7fc}
+.hero-sub{font-size:1.15rem;font-weight:500;color:#fff;margin:-4px 0 12px;line-height:1.5}
+.swim-hl{color:var(--gold);text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:5px}
+@media (max-width:640px){.hero-sub{font-size:1rem;margin:-6px 0 12px}}
