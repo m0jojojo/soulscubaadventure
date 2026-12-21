@@ -172,15 +172,50 @@
     window.addEventListener('scroll', hs, { passive: true }); hs();
   }
 
-  // Hero video pause / play
-  var hv = document.querySelector('video.hv'), vp = document.querySelector('.vpause');
-  if (hv && vp) {
-    vp.addEventListener('click', function () {
-      var i = vp.querySelector('i');
-      if (hv.paused) { hv.play(); i.className = 'bi bi-pause-fill'; vp.setAttribute('aria-label', 'Pause background video'); }
-      else { hv.pause(); i.className = 'bi bi-play-fill'; vp.setAttribute('aria-label', 'Play background video'); }
-    });
+  // Hero video: start fast, keep playing, recover from stalls and back/forward navigation
+  var hv = document.querySelector('video.hv');
+  if (hv) {
+    hv.muted = true; hv.defaultMuted = true; hv.playsInline = true;
+    var play = function () {
+      if (document.hidden) return;
+      var p = hv.play(); if (p && p.catch) p.catch(function () {});
+    };
+    play();
+    ['loadedmetadata', 'loadeddata', 'canplay', 'canplaythrough'].forEach(function (ev) { hv.addEventListener(ev, play); });
+    // Stuck for a few seconds while waiting for data: nudge, then reload the stream
+    var lastT = -1, stuck = 0;
+    setInterval(function () {
+      if (document.hidden) return;
+      if (hv.paused) { play(); return; }
+      if (hv.currentTime === lastT) {
+        stuck++;
+        if (stuck === 2) { try { hv.currentTime = hv.currentTime + 0.05; } catch (e) {} play(); }
+        if (stuck >= 4) { stuck = 0; var t = hv.currentTime; hv.load(); hv.addEventListener('loadedmetadata', function once() { hv.removeEventListener('loadedmetadata', once); try { hv.currentTime = t; } catch (e) {} play(); }); }
+      } else { stuck = 0; }
+      lastT = hv.currentTime;
+    }, 1000);
+    // Coming back to this page (back/forward cache) or switching back to the tab
+    window.addEventListener('pageshow', play);
+    document.addEventListener('visibilitychange', play);
+    window.addEventListener('focus', play);
+    // Phones in low-power mode block autoplay until the first touch or scroll
+    var kick = function () { play(); };
+    ['touchstart', 'scroll', 'click', 'keydown'].forEach(function (ev) { window.addEventListener(ev, kick, { passive: true, once: true }); });
   }
+
+  // Start downloading another page's hero video as soon as someone points at or taps its link
+  var heroOf = { 'index.html': 'scuba-hero', './': 'scuba-hero', 'scuba-diving.html': 'scuba-hero', 'water-sports.html': 'water-hero',
+                 'scuba-water-sports.html': 'combo-hero', 'party-cruise.html': 'cruise-hero' };
+  var warmed = {};
+  var warm = function (e) {
+    var a = e.target.closest && e.target.closest('a[href]'); if (!a) return;
+    var href = a.getAttribute('href').split('#')[0]; var name = heroOf[href]; if (!name) return;
+    var file = 'video/' + name + (window.matchMedia('(max-width:640px)').matches ? '-mobile' : '') + '.mp4';
+    if (warmed[file] || (hv && hv.currentSrc.indexOf(file) > -1)) return; warmed[file] = 1;
+    var l = document.createElement('link'); l.rel = 'prefetch'; l.as = 'video'; l.href = file; document.head.appendChild(l);
+  };
+  document.addEventListener('mouseover', warm, { passive: true });
+  document.addEventListener('touchstart', warm, { passive: true });
 
   // Day timeline: gold line fills and the current stop lights up as you scroll
   var tl = document.querySelector('.tl');
