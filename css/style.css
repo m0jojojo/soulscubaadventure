@@ -536,3 +536,11 @@ u,.swim-hl,a.ul,.tlink{--ulh:2px}
 @keyframes ulRun{0%{background-size:0% var(--ulh);background-position:0 100%}28%{background-size:100% var(--ulh);background-position:0 100%}78%{background-size:100% var(--ulh);background-position:100% 100%}100%{background-size:0% var(--ulh);background-position:100% 100%}}
 @media(prefers-reduced-motion:reduce){.ul-go{animation:none}.vh-hl,u,.swim-hl,.band-hl,a.ul,.tlink{background-size:100% var(--ulh)}}
 .burger{border:1.5px solid var(--gold);box-shadow:0 0 0 3px rgba(255,201,60,.14),0 0 14px rgba(255,201,60,.25)}.burger span{background:var(--gold);height:2.5px}
+/* side-scrolling rows: never fight vertical page scrolling */
+.clips,.qs{scroll-snap-type:x proximity;overscroll-behavior-x:contain;overscroll-behavior-y:auto;touch-action:pan-x pan-y;-webkit-overflow-scrolling:touch;scroll-behavior:auto}
+.clips .reveal,.qs .reveal{transform:none!important;opacity:1!important;transition:none!important}
+/* Poppins everywhere */
+:root{--serif:Poppins,system-ui,-apple-system,"Segoe UI",sans-serif;--sans:Poppins,system-ui,-apple-system,"Segoe UI",sans-serif}
+.serif{font-weight:600;letter-spacing:-.025em}
+h1.serif{line-height:1.08}
+.serif em{font-style:italic;font-weight:600}
