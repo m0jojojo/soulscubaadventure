@@ -555,3 +555,10 @@ u,.swim-hl,a.ul,.tlink{--ulh:2px}
 .tcard img{background:none;border:0;border-radius:12px;box-shadow:0 6px 18px rgba(0,0,0,.35)}
 .tcard>div{padding:14px 8px 8px}
 @media(max-width:640px){.tcard{padding:8px}.tcard img{border-radius:10px}.tcard>div{padding:12px 8px 8px}}
+/* YouTube tap: buffering circle until the player is ready */
+.vid .yt-spin{position:absolute;left:50%;top:50%;width:54px;height:54px;margin:-27px 0 0 -27px;border-radius:50%;border:4px solid rgba(255,255,255,.25);border-top-color:var(--gold);z-index:3;animation:ytSpin .8s linear infinite;pointer-events:none}
+.vid.yt-loading .play{opacity:0;animation:none}
+.vid.yt-loading img{filter:brightness(.55)}
+.vid.yt-loading iframe{opacity:0}
+.vid iframe{transition:opacity .35s}
+@keyframes ytSpin{to{transform:rotate(360deg)}}

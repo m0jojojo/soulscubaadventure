@@ -121,6 +121,13 @@
       f.allow = 'accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture';
       f.allowFullscreen = true;
       f.title = v.getAttribute('aria-label') || 'Video';
+      var sp = document.createElement('span');
+      sp.className = 'yt-spin'; sp.setAttribute('role', 'status'); sp.setAttribute('aria-label', 'Loading video');
+      v.appendChild(sp);
+      v.classList.add('yt-loading');
+      var done = function () { setTimeout(function () { v.classList.remove('yt-loading'); v.classList.add('yt-ready'); if (sp.parentNode) sp.remove(); }, 700); };
+      f.addEventListener('load', done);
+      setTimeout(done, 9000);
       v.appendChild(f);
     };
     v.addEventListener('click', play);
