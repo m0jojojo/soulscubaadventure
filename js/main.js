@@ -203,6 +203,20 @@
     ['touchstart', 'scroll', 'click', 'keydown'].forEach(function (ev) { window.addEventListener(ev, kick, { passive: true, once: true }); });
   }
 
+  // Running underline: starts (again) each time a highlighted phrase scrolls into view
+  var uls = document.querySelectorAll('.vh-hl, u, .swim-hl, .band-hl, a.ul, .tlink');
+  if (uls.length) {
+    if ('IntersectionObserver' in window) {
+      var uio = new IntersectionObserver(function (es) {
+        es.forEach(function (en) {
+          if (en.isIntersecting) { en.target.classList.remove('ul-go'); void en.target.offsetWidth; en.target.classList.add('ul-go'); }
+          else en.target.classList.remove('ul-go');
+        });
+      }, { threshold: 0.6 });
+      uls.forEach(function (el) { uio.observe(el); });
+    } else uls.forEach(function (el) { el.classList.add('ul-go'); });
+  }
+
   // Start downloading another page's hero video as soon as someone points at or taps its link
   var heroOf = { 'index.html': 'scuba-hero', './': 'scuba-hero', 'scuba-diving.html': 'scuba-hero', 'water-sports.html': 'water-hero',
                  'scuba-water-sports.html': 'combo-hero', 'party-cruise.html': 'cruise-hero' };

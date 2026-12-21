@@ -527,3 +527,12 @@ body{overflow-x:clip}
 .ph img[src="img/dudhsagar-falls.jpg"]{aspect-ratio:1/1;height:auto;object-fit:cover}
 .tcard .tcredit{font-size:.68rem;opacity:.6;margin:0}
 .st-g{width:40px;height:40px;object-fit:contain;flex:0 0 40px}
+/* animated running underline on every highlighted / underlined phrase */
+.vh-hl,u,.swim-hl,.band-hl,a.ul,.tlink{text-decoration:none!important;--ulc:var(--gold);--ulh:3px;padding-bottom:3px;background-image:linear-gradient(90deg,var(--ulc),color-mix(in srgb,var(--ulc) 55%,#fff) 50%,var(--ulc));background-repeat:no-repeat;background-size:0% var(--ulh);background-position:0 100%;-webkit-box-decoration-break:slice;box-decoration-break:slice}
+.vh-hl{display:inline}
+u,.swim-hl,a.ul,.tlink{--ulh:2px}
+.band-hl{--ulc:#e8692e;--ulh:2.5px}
+.ul-go{animation:ulRun 5s cubic-bezier(.65,0,.35,1) .3s infinite}
+@keyframes ulRun{0%{background-size:0% var(--ulh);background-position:0 100%}28%{background-size:100% var(--ulh);background-position:0 100%}78%{background-size:100% var(--ulh);background-position:100% 100%}100%{background-size:0% var(--ulh);background-position:100% 100%}}
+@media(prefers-reduced-motion:reduce){.ul-go{animation:none}.vh-hl,u,.swim-hl,.band-hl,a.ul,.tlink{background-size:100% var(--ulh)}}
+.burger{border:1.5px solid var(--gold);box-shadow:0 0 0 3px rgba(255,201,60,.14),0 0 14px rgba(255,201,60,.25)}.burger span{background:var(--gold);height:2.5px}
