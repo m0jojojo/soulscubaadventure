@@ -484,3 +484,4 @@ html{overflow-x:clip}
 .inc .cnt{background:var(--abyss);color:var(--gold);animation:pingG 2s infinite}
 .inc .chev{color:var(--abyss)}
 @keyframes pingG{0%{box-shadow:0 0 0 0 rgba(5,11,36,.45)}70%{box-shadow:0 0 0 9px rgba(5,11,36,0)}100%{box-shadow:0 0 0 0 rgba(5,11,36,0)}}
+.ph img[src^="img/combo-"]{aspect-ratio:1/1;height:auto;object-fit:cover}
