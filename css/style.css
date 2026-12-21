@@ -539,11 +539,7 @@ u,.swim-hl,a.ul,.tlink{--ulh:2px}
 /* side-scrolling rows: never fight vertical page scrolling */
 .clips,.qs{scroll-snap-type:x proximity;overscroll-behavior-x:contain;overscroll-behavior-y:auto;touch-action:pan-x pan-y;-webkit-overflow-scrolling:touch;scroll-behavior:auto}
 .clips .reveal,.qs .reveal{transform:none!important;opacity:1!important;transition:none!important}
-/* Poppins everywhere */
-:root{--serif:Poppins,system-ui,-apple-system,"Segoe UI",sans-serif;--sans:Poppins,system-ui,-apple-system,"Segoe UI",sans-serif}
-.serif{font-weight:600;letter-spacing:-.025em}
-h1.serif{line-height:1.08}
-.serif em{font-style:italic;font-weight:600}
+
 /* "Five ways to party" cards: full square collage on top, details below */
 .tcards{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
 .tcard{display:flex;flex-direction:column;grid-template-columns:none;gap:0;align-items:stretch}
@@ -551,3 +547,11 @@ h1.serif{line-height:1.08}
 .tcard>div{padding:16px 18px 18px}
 .tcard h4{font-size:1.12rem}
 @media(max-width:640px){.tcards{grid-template-columns:1fr}.tcard img{width:100%;height:auto;min-height:0}.tcard p{font-size:.9rem}}
+
+/* Poppins for customer testimonial text only */
+.q p{font-family:Poppins,var(--sans);font-size:1rem;line-height:1.6;font-weight:400}
+/* cruise card images: inset, rounded photo instead of a white frame */
+.tcard{padding:10px;overflow:hidden}
+.tcard img{background:none;border:0;border-radius:12px;box-shadow:0 6px 18px rgba(0,0,0,.35)}
+.tcard>div{padding:14px 8px 8px}
+@media(max-width:640px){.tcard{padding:8px}.tcard img{border-radius:10px}.tcard>div{padding:12px 8px 8px}}
