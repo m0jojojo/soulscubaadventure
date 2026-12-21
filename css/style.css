@@ -518,3 +518,4 @@ img.wide{width:100%;max-height:340px;object-fit:cover;border-radius:16px;margin-
 .vh-hl{display:inline-block;color:var(--gold);font-weight:800}
 body{overflow-x:clip}
 @media(max-width:640px){.fcards{grid-template-columns:1fr 1fr;gap:10px}.fcard{padding:14px}.fcard h4{font-size:.95rem}.fcard p{font-size:.8rem}}
+.ph img[src^="img/cruise-"]{aspect-ratio:1/1;height:auto;object-fit:cover}
