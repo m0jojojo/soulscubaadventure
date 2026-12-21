@@ -1,7 +1,7 @@
 // Soul Scuba Adventure — site behaviour
 (function () {
   var WA = '917975428157';
-  var waLink = function (msg) { return 'https://wa.me/' + WA + '?text=' + encodeURIComponent(msg); };
+  var waLink = function (msg) { return 'https://api.whatsapp.com/send?phone=' + WA + '&text=' + encodeURIComponent(msg); };
 
   // Enquiry ID: one short code per visitor session, added to every WhatsApp message
   // so each website lead can be matched in WhatsApp (e.g. GG-K7QD).
@@ -84,7 +84,7 @@
     el.setAttribute('rel', 'noopener');
   });
   // Any other plain WhatsApp link gets the same booking message
-  document.querySelectorAll('a[href^="https://wa.me/"]:not([data-book])').forEach(function (el) {
+  document.querySelectorAll('a[href^="https://api.whatsapp.com/send"]:not([data-book])').forEach(function (el) {
     el.setAttribute('href', waLink(bookMsg()));
   });
 
@@ -105,7 +105,9 @@
       var details = 'Date: ' + date + '\nNo. of people: ' + v('guests');
       if (v('name')) details += '\nName: ' + v('name');
       if (v('phone')) details += '\nMobile: ' + v('phone');
-      window.open(waLink(bookMsg(v('package'), details)), '_blank', 'noopener');
+      // real link click so the Google Ads WhatsApp conversion counts form bookings too
+      var a = document.createElement('a'); a.href = waLink(bookMsg(v('package'), details)); a.target = '_blank'; a.rel = 'noopener'; a.style.display = 'none';
+      document.body.appendChild(a); a.click(); setTimeout(function () { a.remove(); }, 1000);
       f.reset();
     });
     var p = f.querySelector('[name=phone]');
