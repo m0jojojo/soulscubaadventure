@@ -544,3 +544,10 @@ u,.swim-hl,a.ul,.tlink{--ulh:2px}
 .serif{font-weight:600;letter-spacing:-.025em}
 h1.serif{line-height:1.08}
 .serif em{font-style:italic;font-weight:600}
+/* "Five ways to party" cards: full square collage on top, details below */
+.tcards{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.tcard{display:flex;flex-direction:column;grid-template-columns:none;gap:0;align-items:stretch}
+.tcard img{width:100%;height:auto;aspect-ratio:1/1;object-fit:contain;background:#fff;border-bottom:1px solid var(--line)}
+.tcard>div{padding:16px 18px 18px}
+.tcard h4{font-size:1.12rem}
+@media(max-width:640px){.tcards{grid-template-columns:1fr}.tcard img{width:100%;height:auto;min-height:0}.tcard p{font-size:.9rem}}
