@@ -519,3 +519,7 @@ img.wide{width:100%;max-height:340px;object-fit:cover;border-radius:16px;margin-
 body{overflow-x:clip}
 @media(max-width:640px){.fcards{grid-template-columns:1fr 1fr;gap:10px}.fcard{padding:14px}.fcard h4{font-size:.95rem}.fcard p{font-size:.8rem}}
 .ph img[src^="img/cruise-"]{aspect-ratio:1/1;height:auto;object-fit:cover}
+.plan-form .field,.cform>*{min-width:0}.plan-form select,.plan-form input,.plan-form textarea{max-width:100%;min-width:0;width:100%}
+@media(max-width:900px){.cform{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:640px){.plan-form{grid-template-columns:minmax(0,1fr)}}
+.ph img[src^="img/card-"]{aspect-ratio:1/1;height:auto;object-fit:cover}
