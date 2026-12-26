@@ -581,3 +581,10 @@ u,.swim-hl,a.ul,.tlink{--ulh:2px}
   .ny-grid em{order:2}
   .ny-grid span{order:3;grid-column:1/-1;font-size:.78rem;line-height:1.25}
 }
+/* Adventure sports page: six-activity stack */
+.wgrid.stack{grid-template-columns:repeat(3,1fr)}
+.stack-free{margin-top:28px;padding:22px 24px;border-radius:var(--r);border:1px solid var(--line);background:rgba(255,201,60,.06);display:grid;grid-template-columns:1fr auto;align-items:center;gap:8px 24px}
+.stack-free .small-h{margin:0;grid-column:1/-1;color:var(--gold)}
+.stack-free .ticks{margin-top:4px;grid-template-columns:1fr 1fr;gap:8px 24px}
+@media(max-width:900px){.wgrid.stack{grid-template-columns:1fr 1fr}.stack-free{grid-template-columns:1fr}.stack-free .btn{justify-self:start}}
+@media(max-width:640px){.stack-free .ticks{grid-template-columns:1fr}.stack-free{padding:18px}.stack-free .btn{justify-self:stretch;width:100%;white-space:normal;text-align:center}}
