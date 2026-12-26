@@ -588,3 +588,5 @@ u,.swim-hl,a.ul,.tlink{--ulh:2px}
 .stack-free .ticks{margin-top:4px;grid-template-columns:1fr 1fr;gap:8px 24px}
 @media(max-width:900px){.wgrid.stack{grid-template-columns:1fr 1fr}.stack-free{grid-template-columns:1fr}.stack-free .btn{justify-self:start}}
 @media(max-width:640px){.stack-free .ticks{grid-template-columns:1fr}.stack-free{padding:18px}.stack-free .btn{justify-self:stretch;width:100%;white-space:normal;text-align:center}}
+/* links shown only inside the hamburger menu */
+@media (min-width:1121px){.nav-links .m-only{display:none}}
